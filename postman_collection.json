@@ -1,0 +1,208 @@
+{
+	"info": {
+		"name": "Minecraft Inventory API",
+		"description": "Collection completa da API REST de itens do Minecraft com autenticação JWT",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Registrar Usuário",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"Steve\",\n    \"password\": \"minecraft123\"\n}"
+						},
+						"url": "{{base_url}}/api/auth/register"
+					}
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.token) {",
+									"    pm.collectionVariables.set('token', jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"Steve\",\n    \"password\": \"minecraft123\"\n}"
+						},
+						"url": "{{base_url}}/api/auth/login"
+					}
+				}
+			]
+		},
+		{
+			"name": "Items",
+			"item": [
+				{
+					"name": "Listar Todos os Itens",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/items"
+					}
+				},
+				{
+					"name": "Listar com Paginação",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/items?page=1&limit=5"
+					}
+				},
+				{
+					"name": "Filtrar por Raridade",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/items?rarity=Rare"
+					}
+				},
+				{
+					"name": "Buscar por Nome",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/items?name=Diamond"
+					}
+				},
+				{
+					"name": "Ordenar por Nome DESC",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/items?sort=name&order=DESC"
+					}
+				},
+				{
+					"name": "Buscar Item por ID",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/items/1"
+					}
+				},
+				{
+					"name": "Criar Item (Auth)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Content-Type", "value": "application/json"},
+							{"key": "Authorization", "value": "Bearer {{token}}"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Dragon Egg\",\n    \"rarity\": \"Legendary\",\n    \"type\": \"Block\",\n    \"stackable\": false,\n    \"categoryId\": 1\n}"
+						},
+						"url": "{{base_url}}/api/items"
+					}
+				},
+				{
+					"name": "Atualizar Item (Auth)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{"key": "Content-Type", "value": "application/json"},
+							{"key": "Authorization", "value": "Bearer {{token}}"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Diamond Block Updated\",\n    \"rarity\": \"Legendary\",\n    \"type\": \"Block\",\n    \"stackable\": true,\n    \"categoryId\": 1\n}"
+						},
+						"url": "{{base_url}}/api/items/1"
+					}
+				},
+				{
+					"name": "Deletar Item (Auth)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{"key": "Authorization", "value": "Bearer {{token}}"}
+						],
+						"url": "{{base_url}}/api/items/1"
+					}
+				}
+			]
+		},
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "Listar Categorias",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/categories"
+					}
+				},
+				{
+					"name": "Buscar Categoria por ID",
+					"request": {
+						"method": "GET",
+						"url": "{{base_url}}/api/categories/1"
+					}
+				},
+				{
+					"name": "Criar Categoria (Auth)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{"key": "Content-Type", "value": "application/json"},
+							{"key": "Authorization", "value": "Bearer {{token}}"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Armaduras\"\n}"
+						},
+						"url": "{{base_url}}/api/categories"
+					}
+				},
+				{
+					"name": "Atualizar Categoria (Auth)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{"key": "Content-Type", "value": "application/json"},
+							{"key": "Authorization", "value": "Bearer {{token}}"}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Armaduras Atualizadas\"\n}"
+						},
+						"url": "{{base_url}}/api/categories/1"
+					}
+				},
+				{
+					"name": "Deletar Categoria (Auth)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{"key": "Authorization", "value": "Bearer {{token}}"}
+						],
+						"url": "{{base_url}}/api/categories/1"
+					}
+				}
+			]
+		}
+	]
+}
